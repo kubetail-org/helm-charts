@@ -8,32 +8,36 @@ Kubetail is a web-based, real-time log viewer for Kubernetes clusters
 
 ## Install
 
-Before you can install you will need to add the `kubetail` repo to Helm:
+The chart is published to GitHub Container Registry as an OCI artifact:
 
 ```console
-helm repo add kubetail https://kubetail-org.github.io/helm-charts/
+helm install kubetail oci://ghcr.io/kubetail-org/helm-charts/kubetail --namespace kubetail --create-namespace
 ```
 
-After you've installed the repo you can create a new release from the `kubetail/kubetail` chart:
-
-```console
-helm install kubetail kubetail/kubetail --namespace kubetail --create-namespace
-```
+Add `--version <version>` to install a specific version.
 
 By default, the chart will autogenerate the required secrets (`KUBETAIL_DASHBOARD_SESSION_SIGNING_KEY1`, `KUBETAIL_DASHBOARD_SESSION_ENCRYPTION_KEY1`) and
 store them in a Kubernetes Secret to be re-used on subsequent upgrades.
 
+The chart is also published to a classic Helm chart repository:
+
+```console
+helm repo add kubetail https://kubetail-org.github.io/helm-charts/
+helm install kubetail kubetail/kubetail --namespace kubetail --create-namespace
+```
+
 ## Upgrade
 
-First make sure helm has the latest version of the `kubetail` repo:
+Use the `helm upgrade` command:
+
+```console
+helm upgrade kubetail oci://ghcr.io/kubetail-org/helm-charts/kubetail --namespace kubetail
+```
+
+If you installed from the classic repository, update it first:
 
 ```console
 helm repo update kubetail
-```
-
-Next use the `helm upgrade` command:
-
-```console
 helm upgrade kubetail kubetail/kubetail --namespace kubetail
 ```
 
